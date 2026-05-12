@@ -233,11 +233,11 @@ export function getSeatTiles(seats: Map<string, Seat>): Set<string> {
   return tiles;
 }
 
-/** Default floor colors for the two rooms */
-const DEFAULT_LEFT_ROOM_COLOR: FloorColor = { h: 35, s: 30, b: 15, c: 0 }; // warm beige
-const DEFAULT_RIGHT_ROOM_COLOR: FloorColor = { h: 25, s: 45, b: 5, c: 10 }; // warm brown
-const DEFAULT_CARPET_COLOR: FloorColor = { h: 280, s: 40, b: -5, c: 0 }; // purple
-const DEFAULT_DOORWAY_COLOR: FloorColor = { h: 35, s: 25, b: 10, c: 0 }; // tan
+/** Default floor colors — cyberpunk control room theme */
+const DEFAULT_LEFT_ROOM_COLOR: FloorColor = { h: 195, s: 35, b: -28, c: 12 }; // dark teal grid (work)
+const DEFAULT_RIGHT_ROOM_COLOR: FloorColor = { h: 285, s: 30, b: -25, c: 10 }; // dark violet (rest)
+const DEFAULT_CARPET_COLOR: FloorColor = { h: 320, s: 65, b: -8, c: 18 }; // neon magenta lounge
+const DEFAULT_DOORWAY_COLOR: FloorColor = { h: 180, s: 60, b: -5, c: 15 }; // cyan threshold glow
 
 /** Create the default office layout matching the current hardcoded office */
 export function createDefaultLayout(): OfficeLayout {
@@ -305,6 +305,9 @@ export function createDefaultLayout(): OfficeLayout {
     { uid: 'chair-r-bottom', type: FurnitureType.CHAIR, col: 14, row: 5 },
     { uid: 'chair-r-left', type: FurnitureType.CHAIR, col: 12, row: 4 },
     { uid: 'chair-r-right', type: FurnitureType.CHAIR, col: 15, row: 3 },
+    // Lounge chairs in rest room (carpet area) — extra capacity for idle agents
+    { uid: 'chair-lounge-1', type: FurnitureType.CHAIR, col: 16, row: 8 },
+    { uid: 'chair-lounge-2', type: FurnitureType.CHAIR, col: 17, row: 8 },
   ];
 
   return { version: 1, cols: DEFAULT_COLS, rows: DEFAULT_ROWS, tiles, tileColors, furniture };

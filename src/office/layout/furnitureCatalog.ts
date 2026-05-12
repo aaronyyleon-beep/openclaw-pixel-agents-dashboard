@@ -48,7 +48,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   // ── Original hand-drawn sprites ──
   {
     type: FurnitureType.DESK,
-    label: 'Desk',
+    label: '办公桌',
     footprintW: 2,
     footprintH: 2,
     sprite: DESK_SQUARE_SPRITE,
@@ -57,7 +57,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.BOOKSHELF,
-    label: 'Bookshelf',
+    label: '书架',
     footprintW: 1,
     footprintH: 2,
     sprite: BOOKSHELF_SPRITE,
@@ -66,7 +66,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.PLANT,
-    label: 'Plant',
+    label: '盆栽',
     footprintW: 1,
     footprintH: 1,
     sprite: PLANT_SPRITE,
@@ -75,7 +75,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.COOLER,
-    label: 'Cooler',
+    label: '饮水机',
     footprintW: 1,
     footprintH: 1,
     sprite: COOLER_SPRITE,
@@ -84,7 +84,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.WHITEBOARD,
-    label: 'Whiteboard',
+    label: '白板',
     footprintW: 2,
     footprintH: 1,
     sprite: WHITEBOARD_SPRITE,
@@ -93,7 +93,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.CHAIR,
-    label: 'Chair',
+    label: '椅子',
     footprintW: 1,
     footprintH: 1,
     sprite: CHAIR_SPRITE,
@@ -102,7 +102,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.PC,
-    label: 'PC',
+    label: '电脑',
     footprintW: 1,
     footprintH: 1,
     sprite: PC_SPRITE,
@@ -111,7 +111,7 @@ export const FURNITURE_CATALOG: CatalogEntryWithCategory[] = [
   },
   {
     type: FurnitureType.LAMP,
-    label: 'Lamp',
+    label: '台灯',
     footprintW: 1,
     footprintH: 1,
     sprite: LAMP_SPRITE,
@@ -339,13 +339,13 @@ export function getActiveCategories(): Array<{ id: FurnitureCategory; label: str
 }
 
 export const FURNITURE_CATEGORIES: Array<{ id: FurnitureCategory; label: string }> = [
-  { id: 'desks', label: 'Desks' },
-  { id: 'chairs', label: 'Chairs' },
-  { id: 'storage', label: 'Storage' },
-  { id: 'electronics', label: 'Tech' },
-  { id: 'decor', label: 'Decor' },
-  { id: 'wall', label: 'Wall' },
-  { id: 'misc', label: 'Misc' },
+  { id: 'desks', label: '桌子' },
+  { id: 'chairs', label: '椅子' },
+  { id: 'storage', label: '收纳' },
+  { id: 'electronics', label: '电器' },
+  { id: 'decor', label: '装饰' },
+  { id: 'wall', label: '墙饰' },
+  { id: 'misc', label: '杂项' },
 ];
 
 // ── Rotation helpers ─────────────────────────────────────────────

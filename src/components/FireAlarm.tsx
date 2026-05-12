@@ -108,13 +108,14 @@ function AlarmStation({ label, gatewayId }: AlarmProps) {
       }}>
         {/* "PULL" text */}
         <div style={{
-          fontSize: '7px',
+          fontSize: '10px',
           fontFamily: 'monospace',
-          color: 'rgba(255,255,255,0.8)',
+          color: 'rgba(255,255,255,0.9)',
           marginTop: 4,
           letterSpacing: 0.5,
+          fontWeight: 'bold',
         }}>
-          {isConfirming ? 'CONFIRM' : isFlashing ? '🔥🔥🔥' : 'PULL'}
+          {isConfirming ? '确认' : isFlashing ? '🔥🔥🔥' : '重启'}
         </div>
 
         {/* Handle */}
@@ -143,11 +144,11 @@ function AlarmStation({ label, gatewayId }: AlarmProps) {
 
       {/* Label */}
       <div style={{
-        fontSize: '7px',
+        fontSize: '11px',
         fontFamily: 'monospace',
-        color: isFlashing ? '#FF6644' : 'rgba(255,255,255,0.3)',
-        marginTop: 2,
-        letterSpacing: 0.5,
+        color: isFlashing ? '#FF6644' : 'rgba(220, 240, 255, 0.7)',
+        marginTop: 3,
+        letterSpacing: 1,
       }}>
         {label}
       </div>
@@ -155,11 +156,11 @@ function AlarmStation({ label, gatewayId }: AlarmProps) {
       {/* Confirmation warning */}
       {isConfirming && (
         <div style={{
-          fontSize: '7px',
-          color: '#CCAA22',
+          fontSize: '10px',
+          color: '#FFD23F',
           marginTop: 1,
         }}>
-          ⚠ RESTART?
+⚠ 确认重启网关?
         </div>
       )}
     </div>
@@ -171,13 +172,12 @@ export function FireAlarms() {
     <div style={{
       position: 'absolute',
       top: 8,
-      right: 8,
+      right: 130,
       zIndex: 42,
       display: 'flex',
-      gap: 6,
+      gap: 8,
     }}>
-      <AlarmStation label="EARL" gatewayId="earl" />
-      <AlarmStation label="SOLARA" gatewayId="solara" />
+      <AlarmStation label="本机" gatewayId="earl" />
 
       {/* CSS animation for flashing */}
       <style>{`

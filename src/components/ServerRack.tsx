@@ -49,15 +49,15 @@ function BarGauge({ label, value, max, unit, color }: {
       <div style={{
         display: 'flex',
         justifyContent: 'space-between',
-        fontSize: '8px',
-        color: 'rgba(255,255,255,0.5)',
-        marginBottom: 1,
+        fontSize: '13px',
+        color: 'rgba(255,255,255,0.6)',
+        marginBottom: 2,
       }}>
         <span>{label}</span>
         <span style={{ color }}>{Math.round(value)}{unit}</span>
       </div>
       <div style={{
-        height: 4,
+        height: 5,
         background: 'rgba(255,255,255,0.08)',
         borderRadius: 1,
         overflow: 'hidden',
@@ -100,8 +100,8 @@ function MachineSection({ label, stats, showNetwork }: {
     <div style={{ marginBottom: 4 }}>
       {/* Section label */}
       <div style={{
-        fontSize: '8px',
-        color: 'rgba(255,255,255,0.35)',
+        fontSize: '13px',
+        color: 'rgba(255,255,255,0.5)',
         letterSpacing: 1,
         marginBottom: 3,
         borderBottom: '1px solid rgba(255,255,255,0.06)',
@@ -115,7 +115,7 @@ function MachineSection({ label, stats, showNetwork }: {
       </div>
 
       {!stats ? (
-        <div style={{ color: 'rgba(255,255,255,0.25)', fontSize: '8px', fontStyle: 'italic' }}>OFFLINE</div>
+        <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '13px', fontStyle: 'italic' }}>未连接</div>
       ) : (
         <>
           <BarGauge
@@ -138,8 +138,8 @@ function MachineSection({ label, stats, showNetwork }: {
               <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: '8px',
-                color: 'rgba(255,255,255,0.4)',
+                fontSize: '13px',
+                color: 'rgba(255,255,255,0.55)',
                 marginBottom: 3,
               }}>
                 <span style={{ color: tempColor(stats.gpu.tempC) }}>
@@ -172,8 +172,8 @@ function MachineSection({ label, stats, showNetwork }: {
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',
-              fontSize: '8px',
-              color: 'rgba(255,255,255,0.4)',
+              fontSize: '13px',
+              color: 'rgba(255,255,255,0.55)',
               marginTop: 2,
             }}>
               <span style={{ display: 'flex', alignItems: 'center', gap: 2 }}>
@@ -229,40 +229,42 @@ export function ServerRack() {
     <div
       style={{
         position: 'absolute',
-        top: 110,
+        top: 200,
         left: 8,
         zIndex: 42,
-        width: 130,
-        background: 'rgba(10, 12, 20, 0.92)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        width: 220,
+        background: 'rgba(6, 10, 22, 0.94)',
+        border: '1px solid rgba(0, 229, 255, 0.35)',
         borderRadius: 0,
-        padding: '6px 8px',
+        padding: '12px 14px',
         fontFamily: 'monospace',
-        fontSize: '9px',
-        color: 'rgba(255,255,255,0.7)',
-        boxShadow: '2px 2px 0px rgba(0,0,0,0.4)',
+        fontSize: '14px',
+        color: 'rgba(220, 240, 255, 0.85)',
+        boxShadow:
+          '0 0 10px rgba(0, 229, 255, 0.18), 2px 2px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(0, 229, 255, 0.06)',
       }}
     >
       {/* Rack header */}
       <div style={{
-        fontSize: '8px',
-        color: 'rgba(255,255,255,0.3)',
-        letterSpacing: 1,
-        marginBottom: 4,
-        borderBottom: '1px solid rgba(255,255,255,0.08)',
-        paddingBottom: 2,
+        fontSize: '15px',
+        color: '#00E5FF',
+        letterSpacing: 2,
+        marginBottom: 6,
+        borderBottom: '1px solid rgba(0, 229, 255, 0.25)',
+        paddingBottom: 4,
+        textShadow: '0 0 4px rgba(0, 229, 255, 0.6)',
       }}>
-        SERVER RACK
+▤ 服务器机柜
       </div>
 
-      <MachineSection label="🥧 EARL" stats={earlStats} showNetwork />
+      <MachineSection label="🥧 本机" stats={earlStats} showNetwork />
 
       <div style={{
         borderTop: '1px solid rgba(255,255,255,0.06)',
         marginTop: 2,
         paddingTop: 2,
       }}>
-        <MachineSection label="☀️ SOLARA" stats={solaraOnline ? solaraStats : null} />
+        <MachineSection label="☀️ 远程" stats={solaraOnline ? solaraStats : null} />
       </div>
     </div>
   );

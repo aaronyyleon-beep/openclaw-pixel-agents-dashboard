@@ -152,7 +152,7 @@ export function AgentLabels({
                   <span
                     title={badge.title}
                     style={{
-                      fontSize: '8px',
+                      fontSize: '10px',
                       color: badge.color,
                       lineHeight: 1,
                       filter: 'drop-shadow(0 0 2px rgba(0,0,0,0.5))',

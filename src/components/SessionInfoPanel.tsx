@@ -23,10 +23,10 @@ export function SessionInfoPanel({
   status,
   onClose,
 }: SessionInfoPanelProps) {
-  const statusText = status === 'stalled' ? '💀 Stalled'
-    : status === 'waiting' ? '⏳ Waiting'
-    : (status === 'active' || tools.length > 0) ? '⚡ Working'
-    : '😴 Idle';
+  const statusText = status === 'stalled' ? '💀 已停滞'
+    : status === 'waiting' ? '⏳ 等待中'
+    : (status === 'active' || tools.length > 0) ? '⚡ 工作中'
+    : '😴 空闲';
 
   const activeTools = tools.filter(t => !t.done);
   const doneTools = tools.filter(t => t.done);
@@ -81,14 +81,14 @@ export function SessionInfoPanel({
 
       {/* Status */}
       <div style={{ padding: '6px 10px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-        <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>STATUS</div>
+<div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>状态</div>
         <div>{statusText}</div>
       </div>
 
       {/* Current task */}
       {task && (
         <div style={{ padding: '6px 10px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>CURRENT TASK</div>
+<div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>当前任务</div>
           <div style={{
             wordBreak: 'break-word',
             whiteSpace: 'pre-wrap',
@@ -104,7 +104,7 @@ export function SessionInfoPanel({
       {/* Last chat message */}
       {chatMessage && (
         <div style={{ padding: '6px 10px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>LAST MESSAGE</div>
+<div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>最近消息</div>
           <div style={{
             wordBreak: 'break-word',
             whiteSpace: 'pre-wrap',
@@ -124,7 +124,7 @@ export function SessionInfoPanel({
       {activeTools.length > 0 && (
         <div style={{ padding: '6px 10px', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>
-            ACTIVE TOOLS ({activeTools.length})
+活动工具 ({activeTools.length})
           </div>
           {activeTools.map(t => (
             <div key={t.toolId} style={{
@@ -144,7 +144,7 @@ export function SessionInfoPanel({
       {doneTools.length > 0 && (
         <div style={{ padding: '6px 10px' }}>
           <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '10px', marginBottom: 2 }}>
-            COMPLETED ({doneTools.length})
+已完成 ({doneTools.length})
           </div>
           {doneTools.slice(-5).map(t => (
             <div key={t.toolId} style={{

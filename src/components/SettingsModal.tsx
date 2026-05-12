@@ -78,7 +78,7 @@ export function SettingsModal({
             marginBottom: '4px',
           }}
         >
-          <span style={{ fontSize: '24px', color: 'rgba(255, 255, 255, 0.9)' }}>Settings</span>
+<span style={{ fontSize: '24px', color: 'rgba(255, 255, 255, 0.9)' }}>设置</span>
           <button
             onClick={onClose}
             onMouseEnter={() => setHovered('close')}
@@ -110,7 +110,7 @@ export function SettingsModal({
             background: hovered === 'sessions' ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
           }}
         >
-          Open Sessions Folder
+打开会话文件夹
         </button>
         <button
           onClick={() => {
@@ -136,7 +136,7 @@ export function SettingsModal({
             background: hovered === 'export' ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
           }}
         >
-          Export Layout
+导出布局
         </button>
         <button
           onClick={() => {
@@ -168,7 +168,7 @@ export function SettingsModal({
             background: hovered === 'import' ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
           }}
         >
-          Import Layout
+导入布局
         </button>
         <button
           onClick={() => {
@@ -184,7 +184,7 @@ export function SettingsModal({
             background: hovered === 'sound' ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
           }}
         >
-          <span>Sound Notifications</span>
+<span>声音通知</span>
           <span
             style={{
               width: 14,
@@ -213,7 +213,7 @@ export function SettingsModal({
             background: hovered === 'debug' ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
           }}
         >
-          <span>Debug View</span>
+<span>调试视图</span>
           {isDebugMode && (
             <span
               style={{

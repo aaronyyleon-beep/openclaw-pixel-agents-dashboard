@@ -134,7 +134,7 @@ export function SpawnChat({ session, onSendMessage, onClose, onEnd }: SpawnChatP
             color: isRunning ? '#CCAA22' : session.status === 'error' ? '#CC4444' : '#44AA66',
             border: `1px solid ${isRunning ? '#CCAA22' : session.status === 'error' ? '#CC4444' : '#44AA66'}40`,
           }}>
-            {isRunning ? 'working...' : session.status === 'error' ? 'error' : 'ready'}
+{isRunning ? '工作中...' : session.status === 'error' ? '错误' : '就绪'}
           </span>
         </div>
         <div style={{ display: 'flex', gap: 4 }}>
@@ -150,9 +150,9 @@ export function SpawnChat({ session, onSendMessage, onClose, onEnd }: SpawnChatP
             }}
             onMouseEnter={(e) => { (e.target as HTMLElement).style.color = '#CC4444'; }}
             onMouseLeave={(e) => { (e.target as HTMLElement).style.color = 'rgba(255,255,255,0.3)'; }}
-            title="End session"
+            title="结束会话"
           >
-            End
+            结束
           </button>
           <button
             onClick={() => onClose(session.id)}
@@ -192,7 +192,7 @@ export function SpawnChat({ session, onSendMessage, onClose, onEnd }: SpawnChatP
             fontStyle: 'italic',
             opacity: 0.6,
           }}>
-            {agentInfo.emoji} {agentInfo.name} is thinking...
+{agentInfo.emoji} {agentInfo.name} 思考中...
           </div>
         )}
 
@@ -204,7 +204,7 @@ export function SpawnChat({ session, onSendMessage, onClose, onEnd }: SpawnChatP
             background: 'rgba(204,68,68,0.1)',
             borderLeft: '2px solid #CC4444',
           }}>
-            Error: {session.error}
+错误: {session.error}
           </div>
         )}
 
@@ -225,7 +225,7 @@ export function SpawnChat({ session, onSendMessage, onClose, onEnd }: SpawnChatP
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
-          placeholder={isRunning ? 'Waiting...' : `Message ${agentInfo.name}...`}
+placeholder={isRunning ? '等待中...' : `给 ${agentInfo.name} 发消息...`}
           disabled={isRunning}
           style={{
             flex: 1,

@@ -18,6 +18,7 @@ import { useEditorActions } from './hooks/useEditorActions.js';
 import { useEditorKeyboard } from './hooks/useEditorKeyboard.js';
 import { useOpenClawEvents } from './hooks/useOpenClawEvents.js';
 import { AgentLabels } from './components/AgentLabels.js';
+import { RoomLabels } from './components/RoomLabels.js';
 import { OfficeCanvas } from './office/components/OfficeCanvas.js';
 import { ToolOverlay } from './office/components/ToolOverlay.js';
 import { EditorState } from './office/editor/editorState.js';
@@ -88,31 +89,31 @@ function EditActionBar({
       <button
         style={undoDisabled ? actionBarBtnDisabled : actionBarBtnStyle}
         onClick={undoDisabled ? undefined : editor.handleUndo}
-        title="Undo (Ctrl+Z)"
+        title="撤销 (Ctrl+Z)"
       >
-        Undo
+        撤销
       </button>
       <button
         style={redoDisabled ? actionBarBtnDisabled : actionBarBtnStyle}
         onClick={redoDisabled ? undefined : editor.handleRedo}
-        title="Redo (Ctrl+Y)"
+        title="重做 (Ctrl+Y)"
       >
-        Redo
+        重做
       </button>
-      <button style={actionBarBtnStyle} onClick={editor.handleSave} title="Save layout">
-        Save
+      <button style={actionBarBtnStyle} onClick={editor.handleSave} title="保存布局">
+        保存
       </button>
       {!showResetConfirm ? (
         <button
           style={actionBarBtnStyle}
           onClick={() => setShowResetConfirm(true)}
-          title="Reset to last saved layout"
+          title="还原到上次保存的布局"
         >
-          Reset
+          还原
         </button>
       ) : (
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
-          <span style={{ fontSize: '22px', color: 'var(--pixel-reset-text)' }}>Reset?</span>
+          <span style={{ fontSize: '22px', color: 'var(--pixel-reset-text)' }}>确认还原?</span>
           <button
             style={{ ...actionBarBtnStyle, background: 'var(--pixel-danger-bg)', color: '#fff' }}
             onClick={() => {
@@ -120,10 +121,10 @@ function EditActionBar({
               editor.handleReset();
             }}
           >
-            Yes
+            是
           </button>
           <button style={actionBarBtnStyle} onClick={() => setShowResetConfirm(false)}>
-            No
+            否
           </button>
         </div>
       )}
@@ -159,7 +160,7 @@ function ConnectionStatus({ connected }: { connected: boolean }) {
         background: connected ? '#44AA66' : '#CC4444',
         display: 'inline-block',
       }} />
-      {connected ? 'LIVE' : 'RECONNECTING...'}
+      {connected ? '在线' : '重连中...'}
     </div>
   );
 }
@@ -299,7 +300,7 @@ function App() {
       >
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '48px', marginBottom: 16 }}>🎮</div>
-          <div>Loading Station House...</div>
+          <div>指挥所加载中...</div>
         </div>
       </div>
     );
@@ -336,6 +337,13 @@ function App() {
       />
 
       <ZoomControls zoom={editor.zoom} onZoomChange={editor.handleZoomChange} />
+
+      <RoomLabels
+        officeState={officeState}
+        containerRef={containerRef}
+        zoom={editor.zoom}
+        panRef={editor.panRef}
+      />
 
       <AgentLabels
         officeState={officeState}
@@ -520,30 +528,32 @@ function App() {
           top: 8,
           left: 8,
           zIndex: 50,
-          padding: '5px 14px',
-          background: 'rgba(10, 10, 25, 0.85)',
-          border: '2px solid rgba(255,200,80,0.3)',
+          padding: '10px 20px',
+          background: 'rgba(6, 10, 22, 0.92)',
+          border: '1px solid rgba(0, 229, 255, 0.5)',
           borderRadius: 0,
-          boxShadow: '2px 2px 0px rgba(0,0,0,0.5), inset 0 0 8px rgba(255,200,80,0.05)',
+          boxShadow:
+            '0 0 14px rgba(0, 229, 255, 0.25), 2px 2px 0 rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 229, 255, 0.08)',
         }}
       >
         <div style={{
           fontFamily: '"FSPixelSansUnicode", monospace',
-          fontSize: '16px',
-          letterSpacing: '2px',
-          color: '#FFC850',
-          textShadow: '0 0 6px rgba(255,200,80,0.3)',
+          fontSize: '22px',
+          letterSpacing: '4px',
+          color: '#00E5FF',
+          textShadow: '0 0 8px rgba(0, 229, 255, 0.7), 0 0 16px rgba(0, 229, 255, 0.4)',
         }}>
-          THE STATION HOUSE
+          ◤ 指挥所 ◥
         </div>
         <div style={{
           fontFamily: 'monospace',
-          fontSize: '9px',
-          color: 'rgba(255,255,255,0.3)',
-          letterSpacing: '1px',
-          marginTop: 1,
+          fontSize: '13px',
+          color: 'rgba(255, 42, 109, 0.8)',
+          letterSpacing: '3px',
+          marginTop: 4,
+          textShadow: '0 0 4px rgba(255, 42, 109, 0.5)',
         }}>
-          AGENT OPERATIONS CENTER
+░ 智能体作战中心 · 7 号扇区 ░
         </div>
       </div>
     </div>

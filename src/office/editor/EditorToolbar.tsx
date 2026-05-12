@@ -269,30 +269,30 @@ export function EditorToolbar({
         <button
           style={isFloorActive ? activeBtnStyle : btnStyle}
           onClick={() => onToolChange(EditTool.TILE_PAINT)}
-          title="Paint floor tiles"
+          title="绘制地板"
         >
-          Floor
+          地板
         </button>
         <button
           style={isWallActive ? activeBtnStyle : btnStyle}
           onClick={() => onToolChange(EditTool.WALL_PAINT)}
-          title="Paint walls (click to toggle)"
+          title="绘制墙壁（点击切换）"
         >
-          Wall
+          墙壁
         </button>
         <button
           style={isEraseActive ? activeBtnStyle : btnStyle}
           onClick={() => onToolChange(EditTool.ERASE)}
-          title="Erase tiles to void"
+          title="擦除瓦片为空白"
         >
-          Erase
+          擦除
         </button>
         <button
           style={isFurnitureActive ? activeBtnStyle : btnStyle}
           onClick={() => onToolChange(EditTool.FURNITURE_PLACE)}
-          title="Place furniture"
+          title="放置家具"
         >
-          Furniture
+          家具
         </button>
       </div>
 
@@ -304,16 +304,16 @@ export function EditorToolbar({
             <button
               style={showColor ? activeBtnStyle : btnStyle}
               onClick={() => setShowColor((v) => !v)}
-              title="Adjust floor color"
+              title="调整地板颜色"
             >
-              Color
+              色彩
             </button>
             <button
               style={activeTool === EditTool.EYEDROPPER ? activeBtnStyle : btnStyle}
               onClick={() => onToolChange(EditTool.EYEDROPPER)}
-              title="Pick floor pattern + color from existing tile"
+              title="从已有瓦片吸取图案+颜色"
             >
-              Pick
+              吸取
             </button>
           </div>
 
@@ -392,9 +392,9 @@ export function EditorToolbar({
             <button
               style={showWallColor ? activeBtnStyle : btnStyle}
               onClick={() => setShowWallColor((v) => !v)}
-              title="Adjust wall color"
+              title="调整墙壁颜色"
             >
-              Color
+              色彩
             </button>
           </div>
 
@@ -470,9 +470,9 @@ export function EditorToolbar({
             <button
               style={activeTool === EditTool.FURNITURE_PICK ? activeBtnStyle : btnStyle}
               onClick={() => onToolChange(EditTool.FURNITURE_PICK)}
-              title="Pick furniture type from placed item"
+              title="从已放置家具吸取类型"
             >
-              Pick
+              吸取
             </button>
           </div>
           {/* Furniture items — single-row horizontal carousel at 2x */}
@@ -539,17 +539,17 @@ export function EditorToolbar({
             <button
               style={showFurnitureColor ? activeBtnStyle : btnStyle}
               onClick={() => setShowFurnitureColor((v) => !v)}
-              title="Adjust selected furniture color"
+              title="调整所选家具颜色"
             >
-              Color
+              色彩
             </button>
             {selectedFurnitureColor && (
               <button
                 style={{ ...btnStyle, fontSize: '20px', padding: '2px 6px' }}
                 onClick={() => onSelectedFurnitureColorChange(null)}
-                title="Remove color (restore original)"
+                title="清除颜色（恢复原色）"
               >
-                Clear
+                清除
               </button>
             )}
           </div>

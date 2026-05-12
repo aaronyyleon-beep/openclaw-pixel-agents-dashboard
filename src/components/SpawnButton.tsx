@@ -18,13 +18,14 @@ interface SpawnButtonProps {
 type Step = 'closed' | 'sessions-list' | 'pick-agent' | 'type-task';
 
 const AGENTS = [
-  { id: 'rita' as const, emoji: '🔍', name: 'Rita', desc: 'Research & analysis', color: '#B07AE8' },
-  { id: 'rivet' as const, emoji: '🔩', name: 'Rivet', desc: 'Quick code fix', color: '#66BB6A' },
+  { id: 'rita' as const, emoji: '🔍', name: 'Rita', desc: '研究 & 分析', color: '#B07AE8' },
+  { id: 'rivet' as const, emoji: '🔩', name: 'Rivet', desc: '快速代码修复', color: '#66BB6A' },
 ];
 
 const btnBase: React.CSSProperties = {
-  padding: '2px 6px',
-  fontSize: '12px',
+  padding: '10px 18px',
+  fontSize: '16px',
+  letterSpacing: 1,
   color: 'var(--pixel-agent-text)',
   background: 'var(--pixel-agent-bg)',
   border: '1px solid var(--pixel-agent-border)',
@@ -124,7 +125,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
             : 'var(--pixel-agent-bg)',
         }}
       >
-        + Agent{activeCount > 0 ? ` (${activeCount})` : ''}
++ 智能体{activeCount > 0 ? ` (${activeCount})` : ''}
       </button>
 
       {/* Sessions list — shown when active sessions exist */}
@@ -149,15 +150,15 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
             letterSpacing: 1,
             borderBottom: '1px solid rgba(255,255,255,0.06)',
           }}>
-            ACTIVE SESSIONS
+运行中的会话
           </div>
 
           {activeSessions.map(session => {
             const agent = AGENTS.find(a => a.id === session.agent) || AGENTS[0];
             const lastMsg = session.messages[session.messages.length - 1];
             const preview = lastMsg
-              ? `${lastMsg.role === 'user' ? 'You' : agent.name}: ${lastMsg.content.slice(0, 40)}${lastMsg.content.length > 40 ? '...' : ''}`
-              : 'Starting...';
+              ? `${lastMsg.role === 'user' ? '我' : agent.name}: ${lastMsg.content.slice(0, 40)}${lastMsg.content.length > 40 ? '...' : ''}`
+              : '启动中...';
             const isHovered = hoveredSession === session.id;
 
             return (
@@ -199,7 +200,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
                           : 'rgba(68,170,102,0.2)',
                       color: session.status === 'running' ? '#CCAA22' : session.status === 'error' ? '#CC4444' : '#44AA66',
                     }}>
-                      {session.status === 'running' ? 'working' : session.status}
+{session.status === 'running' ? '运行中' : session.status === 'idle' ? '空闲' : session.status === 'error' ? '错误' : session.status}
                     </span>
                   </div>
                   <div style={{
@@ -232,7 +233,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
                     flexShrink: 0,
                   }}
                 >
-                  End
+结束
                 </button>
               </div>
             );
@@ -260,7 +261,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
             }}
           >
             <span>+</span>
-            <span>New task...</span>
+            <span>新建任务...</span>
           </button>
         </div>
       )}
@@ -290,7 +291,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
             justifyContent: 'space-between',
             alignItems: 'center',
           }}>
-            <span>SPAWN AGENT</span>
+            <span>派遣智能体</span>
             {activeCount > 0 && (
               <button
                 onClick={() => setStep('sessions-list')}
@@ -304,7 +305,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
                   padding: 0,
                 }}
               >
-                ← Sessions
+← 会话
               </button>
             )}
           </div>
@@ -363,7 +364,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
             color: 'rgba(255,255,255,0.5)',
             marginBottom: 6,
           }}>
-            {agentInfo.emoji} What should {agentInfo.name} do?
+{agentInfo.emoji} {agentInfo.name} 要做什么？
           </div>
           <div style={{ display: 'flex', gap: 4 }}>
             <input
@@ -372,7 +373,7 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
               value={task}
               onChange={(e) => setTask(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder={`Task for ${agentInfo.name}...`}
+placeholder={`给 ${agentInfo.name} 的任务...`}
               maxLength={2000}
               style={{
                 flex: 1,
@@ -420,10 +421,10 @@ export function SpawnButton({ activeCount, isSpawning, sessions, onSpawn, onOpen
                 padding: 0,
               }}
             >
-              ← Back
+← 返回
             </button>
             <span style={{ fontSize: '9px', color: 'rgba(255,255,255,0.15)' }}>
-              Enter to send, Esc to cancel
+回车发送 · Esc 取消
             </span>
           </div>
         </div>

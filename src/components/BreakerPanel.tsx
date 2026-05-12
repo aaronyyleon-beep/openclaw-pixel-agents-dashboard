@@ -27,11 +27,11 @@ function stateColor(state: ServiceStatus['state']): string {
 
 function stateLabel(state: ServiceStatus['state']): string {
   switch (state) {
-    case 'running': return 'ON';
-    case 'stopped': return 'OFF';
-    case 'starting': return 'START...';
-    case 'stopping': return 'STOP...';
-    default: return '???';
+    case 'running': return '运行';
+    case 'stopped': return '停止';
+    case 'starting': return '启动中';
+    case 'stopping': return '停止中';
+    default: return '未知';
   }
 }
 
@@ -79,8 +79,8 @@ function BreakerSwitch({ service, onToggle }: {
       {/* Label */}
       <span style={{
         flex: 1,
-        fontSize: '9px',
-        color: 'rgba(255,255,255,0.6)',
+        fontSize: '12px',
+        color: 'rgba(255,255,255,0.7)',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
         whiteSpace: 'nowrap',
@@ -127,11 +127,11 @@ function BreakerSwitch({ service, onToggle }: {
           top: '50%',
           left: isOn ? 4 : 18,
           transform: 'translateY(-50%)',
-          fontSize: '6px',
-          color: 'rgba(255,255,255,0.3)',
+          fontSize: '8px',
+          color: 'rgba(255,255,255,0.45)',
           fontFamily: 'monospace',
         }}>
-          {confirming ? (isOn ? 'STOP?' : 'START?') : stateLabel(service.state)}
+          {confirming ? (isOn ? '停止?' : '启动?') : stateLabel(service.state)}
         </span>
       </button>
     </div>
@@ -179,15 +179,16 @@ export function BreakerPanel() {
         bottom: 54,
         left: 8,
         zIndex: 42,
-        width: expanded ? 160 : 'auto',
-        background: 'rgba(10, 12, 20, 0.92)',
-        border: '1px solid rgba(255,255,255,0.1)',
+        width: expanded ? 200 : 'auto',
+        background: 'rgba(6, 10, 22, 0.94)',
+        border: '1px solid rgba(255, 42, 109, 0.35)',
         borderRadius: 0,
-        padding: expanded ? '6px 8px' : '4px 8px',
+        padding: expanded ? '8px 10px' : '6px 10px',
         fontFamily: 'monospace',
-        fontSize: '9px',
-        color: 'rgba(255,255,255,0.7)',
-        boxShadow: '2px 2px 0px rgba(0,0,0,0.4)',
+        fontSize: '12px',
+        color: 'rgba(220, 240, 255, 0.85)',
+        boxShadow:
+          '0 0 10px rgba(255, 42, 109, 0.18), 2px 2px 0 rgba(0, 0, 0, 0.5)',
         cursor: expanded ? 'default' : 'pointer',
       }}
     >
@@ -195,10 +196,11 @@ export function BreakerPanel() {
       <div
         onClick={() => setExpanded(prev => !prev)}
         style={{
-          fontSize: '8px',
-          color: 'rgba(255,255,255,0.3)',
-          letterSpacing: 1,
+          fontSize: '11px',
+          color: '#FF2A6D',
+          letterSpacing: 2,
           cursor: 'pointer',
+          textShadow: '0 0 4px rgba(255, 42, 109, 0.55)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -207,7 +209,7 @@ export function BreakerPanel() {
           marginBottom: expanded ? 4 : 0,
         }}
       >
-        <span>⚡ BREAKERS</span>
+        <span>⚡ 断路器</span>
         <span style={{ color: 'rgba(255,255,255,0.4)' }}>
           {expanded ? '▼' : `${runningCount}/${services.length}`}
         </span>

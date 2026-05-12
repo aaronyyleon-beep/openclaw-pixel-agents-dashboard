@@ -22,23 +22,25 @@ interface BottomToolbarProps {
 
 const panelStyle: React.CSSProperties = {
   position: 'absolute',
-  bottom: 6,
+  bottom: 10,
   left: '50%',
   transform: 'translateX(-50%)',
   zIndex: 'var(--pixel-controls-z)',
   display: 'flex',
   alignItems: 'center',
-  gap: 2,
-  background: 'var(--pixel-bg)',
-  border: '1px solid var(--pixel-border)',
+  gap: 6,
+  background: 'rgba(6, 10, 22, 0.94)',
+  border: '1px solid rgba(0, 229, 255, 0.4)',
   borderRadius: 0,
-  padding: '2px 4px',
-  boxShadow: 'var(--pixel-shadow)',
+  padding: '6px 10px',
+  boxShadow:
+    '0 0 12px rgba(0, 229, 255, 0.2), 2px 2px 0 rgba(0, 0, 0, 0.5)',
 };
 
 const btnBase: React.CSSProperties = {
-  padding: '2px 6px',
-  fontSize: '12px',
+  padding: '10px 18px',
+  fontSize: '16px',
+  letterSpacing: 1,
   color: 'var(--pixel-text)',
   background: 'var(--pixel-btn-bg)',
   border: '1px solid transparent',
@@ -91,9 +93,9 @@ export function BottomToolbar({
                 background: hovered === 'edit' ? 'var(--pixel-btn-hover-bg)' : btnBase.background,
               }
         }
-        title="Edit office layout"
+        title="编辑办公室布局"
       >
-        Layout
+        布局
       </button>
       <div style={{ position: 'relative' }}>
         <button
@@ -109,9 +111,9 @@ export function BottomToolbar({
                     hovered === 'settings' ? 'var(--pixel-btn-hover-bg)' : btnBase.background,
                 }
           }
-          title="Settings"
+          title="设置"
         >
-          Settings
+          设置
         </button>
         <SettingsModal
           isOpen={isSettingsOpen}
@@ -133,7 +135,7 @@ export function BottomToolbar({
           background: hovered === 'mute' ? 'var(--pixel-btn-hover-bg)' : btnBase.background,
           opacity: isMuted ? 0.5 : 1,
         }}
-        title={isMuted ? 'Unmute sounds' : 'Mute sounds'}
+        title={isMuted ? '开启声音' : '静音'}
       >
         {isMuted ? '🔇' : '🔊'}
       </button>

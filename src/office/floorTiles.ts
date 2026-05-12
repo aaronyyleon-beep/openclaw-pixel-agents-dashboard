@@ -19,8 +19,8 @@ const DEFAULT_FLOOR_SPRITE: SpriteData = Array.from(
 /** Module-level storage for floor tile sprites (set once on load) */
 let floorSprites: SpriteData[] = [];
 
-/** Wall color constant */
-export const WALL_COLOR = '#3A3A5C';
+/** Wall color constant — deep navy with subtle cyan tint (cyberpunk theme) */
+export const WALL_COLOR = '#0F1A2E';
 
 /** Set floor tile sprites (called once when extension sends floorTilesLoaded) */
 export function setFloorSprites(sprites: SpriteData[]): void {

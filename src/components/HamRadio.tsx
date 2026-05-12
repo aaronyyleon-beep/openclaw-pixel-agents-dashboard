@@ -209,14 +209,14 @@ export function HamRadio() {
 
       {/* Label */}
       <div style={{
-        fontSize: '7px',
+        fontSize: '10px',
         fontFamily: 'monospace',
-        color: anyUpdate ? '#44DD66' : 'rgba(255,255,255,0.25)',
+        color: anyUpdate ? '#44DD66' : 'rgba(255,255,255,0.4)',
         textAlign: 'center',
         marginTop: 2,
         letterSpacing: 0.5,
       }}>
-        {anyUpdate ? '📡 UPDATE' : 'RADIO'}
+{anyUpdate ? '📡 有更新' : '电台'}
       </div>
 
       {/* Expanded panel with machine picker */}
@@ -227,13 +227,13 @@ export function HamRadio() {
             position: 'absolute',
             top: 46,
             right: 0,
-            width: 200,
+            width: 240,
             background: 'rgba(10, 12, 20, 0.95)',
             border: '1px solid rgba(255,255,255,0.15)',
-            padding: '8px 10px',
+            padding: '10px 12px',
             fontFamily: 'monospace',
-            fontSize: '9px',
-            color: 'rgba(255,255,255,0.7)',
+            fontSize: '12px',
+            color: 'rgba(255,255,255,0.8)',
             boxShadow: '2px 2px 0 rgba(0,0,0,0.4)',
           }}
         >
@@ -245,8 +245,8 @@ export function HamRadio() {
             borderBottom: '1px solid rgba(255,255,255,0.1)',
           }}>
             {([
-              { id: 'earl' as Machine, label: '🥧 Earl', hasUpdate: earlState === 'update-available' },
-              { id: 'solara' as Machine, label: '☀️ Solara', hasUpdate: solaraState === 'update-available' },
+              { id: 'earl' as Machine, label: '🥧 本机', hasUpdate: earlState === 'update-available' },
+              { id: 'solara' as Machine, label: '☀️ 远程', hasUpdate: solaraState === 'update-available' },
             ]).map(tab => (
               <button
                 key={tab.id}
@@ -254,7 +254,7 @@ export function HamRadio() {
                 style={{
                   flex: 1,
                   padding: '3px 6px',
-                  fontSize: '8px',
+                  fontSize: '11px',
                   fontFamily: 'monospace',
                   background: selectedMachine === tab.id ? 'rgba(255,255,255,0.08)' : 'transparent',
                   border: 'none',
@@ -268,24 +268,24 @@ export function HamRadio() {
             ))}
           </div>
 
-          <div style={{ marginBottom: 4, color: 'rgba(255,255,255,0.4)', fontSize: '8px', letterSpacing: 1 }}>
-            OPENCLAW VERSION
+          <div style={{ marginBottom: 4, color: 'rgba(255,255,255,0.4)', fontSize: '11px', letterSpacing: 1 }}>
+            OPENCLAW 版本
           </div>
 
           {!isOnline ? (
-            <div style={{ color: '#CC4444', fontSize: '8px', fontStyle: 'italic' }}>
-              Machine offline — cannot check version
+            <div style={{ color: '#CC4444', fontSize: '11px', fontStyle: 'italic' }}>
+              机器离线 — 无法检查版本
             </div>
           ) : !version ? (
-            <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '8px' }}>Checking...</div>
+            <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '11px' }}>检查中...</div>
           ) : (
             <>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
-                <span>Current:</span>
+                <span>当前:</span>
                 <span style={{ color: '#AAA' }}>{version.current}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-                <span>Latest:</span>
+                <span>最新:</span>
                 <span style={{ color: hasUpdate ? '#44DD66' : '#AAA' }}>{version.latest}</span>
               </div>
 
@@ -301,29 +301,29 @@ export function HamRadio() {
                     color: isUpdating ? '#CCAA22' : '#44DD66',
                     cursor: isUpdating ? 'wait' : 'pointer',
                     fontFamily: 'monospace',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     borderRadius: 1,
                   }}
                 >
-                  {isUpdating ? 'Updating...' : `Update to ${version.latest}`}
+{isUpdating ? '更新中...' : `升级到 ${version.latest}`}
                 </button>
               )}
 
               {machineState === 'updated' && (
-                <div style={{ color: '#3794ff', fontSize: '8px', marginTop: 4 }}>
-                  ✓ Updated! Restart gateway to apply.
+                <div style={{ color: '#3794ff', fontSize: '11px', marginTop: 4 }}>
+✓ 已更新！请重启网关生效。
                 </div>
               )}
 
               {machineState === 'error' && (
-                <div style={{ color: '#CC4444', fontSize: '8px', marginTop: 4 }}>
+                <div style={{ color: '#CC4444', fontSize: '11px', marginTop: 4 }}>
                   ✗ {updateOutput}
                 </div>
               )}
 
               {!hasUpdate && machineState !== 'updated' && machineState !== 'error' && (
-                <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '8px' }}>
-                  ✓ Up to date
+                <div style={{ color: 'rgba(255,255,255,0.3)', fontSize: '11px' }}>
+✓ 已是最新
                 </div>
               )}
             </>

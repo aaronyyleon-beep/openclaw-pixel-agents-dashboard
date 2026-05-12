@@ -178,6 +178,74 @@ export class OfficeState {
     return null;
   }
 
+  /** Column dividing work room (left) from rest room (right).
+   *  Derived from layout: left half = work, right half = rest. */
+  getRoomDividerCol(): number {
+    return Math.floor(this.layout.cols / 2);
+  }
+
+  /** Whether a seat sits in the work room (left) vs rest room (right). */
+  private isWorkSeat(seat: Seat): boolean {
+    return seat.seatCol < this.getRoomDividerCol();
+  }
+
+  /** Find a free seat on the work or rest side, preferring the closest one to `from`. */
+  private findFreeSeatInRoom(
+    side: 'work' | 'rest',
+    from?: { col: number; row: number },
+  ): string | null {
+    let best: string | null = null;
+    let bestDist = Infinity;
+    for (const [uid, seat] of this.seats) {
+      if (seat.assigned) continue;
+      const inWork = this.isWorkSeat(seat);
+      if (side === 'work' ? !inWork : inWork) continue;
+      if (!from) return uid;
+      const d = Math.abs(seat.seatCol - from.col) + Math.abs(seat.seatRow - from.row);
+      if (d < bestDist) {
+        bestDist = d;
+        best = uid;
+      }
+    }
+    return best;
+  }
+
+  /** Move a character to a free seat on the given side (work or rest), pathfinding there.
+   *  No-op if the character already sits on the right side, or if no free seat exists. */
+  private routeToRoom(ch: Character, side: 'work' | 'rest'): void {
+    if (ch.seatId) {
+      const current = this.seats.get(ch.seatId);
+      if (current) {
+        const inWork = this.isWorkSeat(current);
+        if ((side === 'work') === inWork) return; // already on the right side
+      }
+    }
+    const newSeatId = this.findFreeSeatInRoom(side, { col: ch.tileCol, row: ch.tileRow });
+    if (!newSeatId) return; // no available seat on that side; stay put
+    if (ch.seatId) {
+      const old = this.seats.get(ch.seatId);
+      if (old) old.assigned = false;
+    }
+    const seat = this.seats.get(newSeatId)!;
+    seat.assigned = true;
+    ch.seatId = newSeatId;
+    const path = this.withOwnSeatUnblocked(ch, () =>
+      findPath(ch.tileCol, ch.tileRow, seat.seatCol, seat.seatRow, this.tileMap, this.blockedTiles),
+    );
+    if (path.length > 0) {
+      ch.path = path;
+      ch.moveProgress = 0;
+      ch.state = CharacterState.WALK;
+      ch.frame = 0;
+      ch.frameTimer = 0;
+    } else {
+      ch.state = CharacterState.TYPE;
+      ch.dir = seat.facingDir;
+      ch.frame = 0;
+      ch.frameTimer = 0;
+    }
+  }
+
   /**
    * Pick a diverse palette for a new agent based on currently active agents.
    * First 6 agents each get a unique skin (random order). Beyond 6, skins
@@ -226,7 +294,8 @@ export class OfficeState {
       hueShift = pick.hueShift;
     }
 
-    // Try preferred seat first, then any free seat
+    // Try preferred seat first; otherwise place new agents in the rest room.
+    // (When activated, they'll walk to the work room via setAgentActive.)
     let seatId: string | null = null;
     if (preferredSeatId && this.seats.has(preferredSeatId)) {
       const seat = this.seats.get(preferredSeatId)!;
@@ -235,7 +304,7 @@ export class OfficeState {
       }
     }
     if (!seatId) {
-      seatId = this.findFreeSeat();
+      seatId = this.findFreeSeatInRoom('rest') ?? this.findFreeSeat();
     }
 
     let ch: Character;
@@ -523,6 +592,10 @@ export class OfficeState {
         ch.seatTimer = -1;
         ch.path = [];
         ch.moveProgress = 0;
+      }
+      // Route between work and rest rooms based on activity. Subagents stay put.
+      if (!ch.isSubagent) {
+        this.routeToRoom(ch, active ? 'work' : 'rest');
       }
       this.rebuildFurnitureInstances();
     }

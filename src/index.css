@@ -7,44 +7,45 @@
 }
 
 :root {
-  --pixel-bg: #1e1e2e;
-  --pixel-border: #4a4a6a;
-  --pixel-border-light: #6a6a8a;
-  --pixel-accent: #5a8cff;
-  --pixel-green: #5ac88c;
-  --pixel-shadow: 2px 2px 0px #0a0a14;
+  /* Cyberpunk control-room palette */
+  --pixel-bg: #06080F;
+  --pixel-border: #1F2F4A;
+  --pixel-border-light: #3A6A9E;
+  --pixel-accent: #00E5FF;
+  --pixel-green: #FF2A6D;
+  --pixel-shadow: 2px 2px 0px #02040A;
 
   /* Button base */
-  --pixel-text: rgba(255, 255, 255, 0.8);
-  --pixel-text-dim: rgba(255, 255, 255, 0.7);
-  --pixel-btn-bg: rgba(255, 255, 255, 0.08);
-  --pixel-btn-hover-bg: rgba(255, 255, 255, 0.15);
+  --pixel-text: rgba(220, 240, 255, 0.85);
+  --pixel-text-dim: rgba(180, 210, 240, 0.7);
+  --pixel-btn-bg: rgba(0, 229, 255, 0.06);
+  --pixel-btn-hover-bg: rgba(0, 229, 255, 0.18);
   --pixel-btn-disabled-opacity: 0.35;
 
   /* Active/selected button state */
-  --pixel-active-bg: rgba(90, 140, 255, 0.25);
+  --pixel-active-bg: rgba(0, 229, 255, 0.25);
 
   /* Agent button */
-  --pixel-agent-bg: rgba(90, 200, 140, 0.15);
-  --pixel-agent-hover-bg: rgba(90, 200, 140, 0.3);
-  --pixel-agent-border: #5ac88c;
-  --pixel-agent-text: rgba(200, 255, 220, 0.95);
+  --pixel-agent-bg: rgba(255, 42, 109, 0.12);
+  --pixel-agent-hover-bg: rgba(255, 42, 109, 0.28);
+  --pixel-agent-border: #FF2A6D;
+  --pixel-agent-text: rgba(255, 200, 220, 0.95);
 
   /* Close button */
-  --pixel-close-text: rgba(255, 255, 255, 0.5);
-  --pixel-close-hover: #e55;
+  --pixel-close-text: rgba(180, 210, 240, 0.55);
+  --pixel-close-hover: #FF2A6D;
 
   /* Hints & confirmations */
-  --pixel-hint-bg: #3278c8;
-  --pixel-reset-text: #ecc;
-  --pixel-danger-bg: #a33;
+  --pixel-hint-bg: #00B0CC;
+  --pixel-reset-text: #FFB8D0;
+  --pixel-danger-bg: #C8174A;
 
-  /* Vignette */
-  --pixel-vignette: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+  /* Vignette — slight cyan rim, darker corners */
+  --pixel-vignette: radial-gradient(ellipse at center, transparent 45%, rgba(0, 12, 24, 0.75) 100%);
 
   /* Status dot colors */
-  --pixel-status-permission: #cca700;
-  --pixel-status-active: #3794ff;
+  --pixel-status-permission: #FFD23F;
+  --pixel-status-active: #00E5FF;
 
   /* ToolOverlay z-index layers */
   --pixel-overlay-z: 100;
@@ -60,6 +61,27 @@ body,
   height: 100%;
   overflow: hidden;
   font-family: 'FS Pixel Sans', sans-serif;
+  background: var(--pixel-bg);
+}
+
+/* Cyberpunk backdrop: faint cyan grid + horizontal scanlines on the page background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 229, 255, 0.025) 2px,
+      rgba(0, 229, 255, 0.025) 3px
+    );
+  background-size: 32px 32px, 32px 32px, 100% 3px;
 }
 
 * {
